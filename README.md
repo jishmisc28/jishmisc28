@@ -2,7 +2,7 @@
 
 ## Hi there 👋, I'm Abhranshu  
 
-- Currently: Building @ [Autonmis](https://autonmis.com) AI-native governed data platform for Ops & Business; Tieot - The AI-Native Finance Subsystem Beside Your ERP (https://tieot.autonmis.com/)      
+- Currently: Building @ [Autonmis](https://autonmis.com) AI-native governed data platform for Ops & Business; Finora - The AI-Native Finance Subsystem Beside Your ERP (https://finora.autonmis.com/)      
 - Previously: AVP Data & ML @ Paytm · Head of Data @ Junglee Games, Lido, Simplilearn
 - Built multi petabyte scale data processing platforms at Paytm & Junglee Games 
 - Focus: Data platforms, Agents, distributed compute systems, governance, AI execution layers
