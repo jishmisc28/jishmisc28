@@ -8,7 +8,7 @@
 - Focus: Data platforms, Agents, distributed compute systems, governance, AI execution layers
 
 ### Selected Work
-- Open source: [hearth](https://github.com/jishmisc28/hearth) — prompt-cache stability for agent loops. `pip install hearth-ai`
+- Open source: [ctxcache](https://github.com/jishmisc28/ctxcache) — prompt-cache stability for agent loops. `pip install ctxcache`
 - Open source: [synthetic-enterprise-lab](https://github.com/jishmisc28/synthetic-enterprise-lab) — runnable multi-system estate (loan book, collections, general ledger, ERP, events, object store) with planted disagreements and fault injection
 - Open source: [first-impressions-ai](https://github.com/jishmisc28/first-impressions-ai) — signed-in walk of a B2B or data-heavy product. Checks cross-screen sums, a KPI that does not match its API, and dead controls, then writes an evidence report.
 - System design: https://www.linkedin.com/in/abhranshu-bagchi/recent-activity/articles/
@@ -17,7 +17,7 @@
 
 ### Current Focus
 Designing AI-native governed execution systems on enterprise data, and open-sourcing the pieces that have to be true before an agent touches that data.
-- **hearth** — in-process wrap around the existing LLM client. Holds the prompt-cache prefix stable across turns, attributes the break, and records read / write / uncached usage. `observe` is byte-identical. `safe` changes serialisation only. `optimize` moves volatile fields out of the prefix and compacts history when the remaining turns pay for the rewrite.
+- **ctxcache** — in-process wrap around the existing LLM client. Holds the prompt-cache prefix stable across turns, attributes the break, and records read / write / uncached usage. `observe` is byte-identical. `safe` changes serialisation only. `optimize` moves volatile fields out of the prefix and compacts history when the remaining turns pay for the rewrite.
 - **synthetic-enterprise-lab** — runnable multi-system estate (loan book, collections, general ledger, ERP, events, object store) with planted disagreements and fault injection (`make break` / `make heal`).
 - **first-impressions-ai** — signed-in walk of a B2B or data-heavy product. Checks cross-screen sums, a KPI that does not match its API, and dead controls, then writes an evidence report. Local. No live billing.
 
@@ -28,8 +28,8 @@ Designing AI-native governed execution systems on enterprise data, and open-sour
 Full-stack AI-native data platform built largely solo. Microservice led multi-tenant org architecture with RLS and 7-year audit logging. Governed access & metric lifecycle (defined → draft → published) enforced across dashboards, alerts, and executive briefs. LangGraph session graphs + BullMQ  worker pools + OpenRouter model routing with fallback chain. On-premises EKS/EC2 deployment with VPC isolation for regulated 
 customers. Early deployment on customer data in diverse verticals.
 
-**@hearth** (`hearth-ai`)
-Python library that wraps the Anthropic, OpenAI, or Gemini client in-process and keeps the prompt cache warm across an agent loop. Volatile timestamps, shifting tool order, and non-deterministic JSON were breaking the prefix on every turn. `observe` passes the request through byte-for-byte and writes the break to a local ledger. `safe` restores tool order and cache breakpoints without changing message text. `optimize` moves those volatile fields to the tail, stubs tool outputs over 2,000 tokens, and compacts history only past the break-even. Adapters for LangGraph, Pydantic AI, and the OpenAI Agents SDK. Measured overhead 0.66 ms p50 at 50k tokens of context. `pip install hearth-ai`.
+**@ctxcache** (`ctxcache`)
+Python library that wraps the Anthropic, OpenAI, or Gemini client in-process and keeps the prompt cache warm across an agent loop. Volatile timestamps, shifting tool order, and non-deterministic JSON were breaking the prefix on every turn. `observe` passes the request through byte-for-byte and writes the break to a local ledger. `safe` restores tool order and cache breakpoints without changing message text. `optimize` moves those volatile fields to the tail, stubs tool outputs over 2,000 tokens, and compacts history only past the break-even. Adapters for LangGraph, Pydantic AI, and the OpenAI Agents SDK. Measured overhead 0.66 ms p50 at 50k tokens of context. `pip install ctxcache`.
 
 **@synthetic-enterprise-lab**
 A local company you boot with Docker, whose systems disagree on purpose, for testing data agents, analytics, and reconciliation. First domain is Aarohan, a synthetic lender. Separate processes for the loan book, collections, general ledger, a gold vault, an ERP API, a pull-based event feed, a webhook sink, and partner files on MinIO. Loan `AF-LN-I01-PL`: UPI `UPI-I01-8891` succeeded for 6052.14, the loan book never applied it, the ledger posted it the next day with an empty loan reference. `make verify` checks that truth sheet. `make break` can slow the loan book, withhold payment events, stop MinIO, or return HTTP 500 from the ERP. `make heal` restores them. One domain. Not a warehouse and not an agent framework.
