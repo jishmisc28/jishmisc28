@@ -1,6 +1,6 @@
 ## 
 
-## Hi there 👋, I'm Abhranshu  
+## Hi 👋,
 
 - Currently: Building @ [Autonmis](https://autonmis.com) AI-native governed data platform for Ops & Business; Finora - The AI-Native Finance Subsystem Beside Your ERP (https://finora.autonmis.com/)      
 - Previously: AVP Data & ML @ Paytm · Head of Data @ Junglee Games, Lido, Simplilearn
